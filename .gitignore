@@ -1,0 +1,4 @@
+sweep
+*.exe
+dist/
+.DS_Store

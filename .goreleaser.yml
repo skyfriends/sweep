@@ -1,0 +1,51 @@
+version: 2
+
+project_name: sweep
+
+builds:
+  - env:
+      - CGO_ENABLED=0
+    goos:
+      - darwin
+      - linux
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    exclude:
+      - goos: windows
+        goarch: arm64
+    ldflags:
+      - -s -w -X main.version={{.Version}}
+
+archives:
+  - formats:
+      - tar.gz
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+  groups:
+    - title: Features
+      regexp: "^feat"
+    - title: Bug Fixes
+      regexp: "^fix"
+    - title: Others
+      order: 999
+
+brews:
+  - repository:
+      owner: skyfriends
+      name: homebrew-tap
+    name: sweep
+    description: "Find and kill forgotten dev processes"
+    homepage: "https://github.com/skyfriends/sweep"
+    license: "MIT"
